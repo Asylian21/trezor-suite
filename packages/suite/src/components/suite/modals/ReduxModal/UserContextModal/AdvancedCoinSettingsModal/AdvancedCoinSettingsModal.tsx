@@ -33,9 +33,14 @@ import { ExplorerConfigForm } from './ExplorerConfigForm';
 type AdvancedCoinSettingsModalProps = {
     symbol: NetworkSymbol;
     onCancel: () => void;
+    onBackClick?: () => void;
 };
 
-export const AdvancedCoinSettingsModal = ({ symbol, onCancel }: AdvancedCoinSettingsModalProps) => {
+export const AdvancedCoinSettingsModal = ({
+    symbol,
+    onCancel,
+    onBackClick,
+}: AdvancedCoinSettingsModalProps) => {
     const network = getNetwork(symbol);
     const { isTorEnabled } = useSelector(selectTorState);
     const modalType = useSelector(selectModalType);
@@ -104,6 +109,7 @@ export const AdvancedCoinSettingsModal = ({ symbol, onCancel }: AdvancedCoinSett
     return (
         <Modal
             onCancel={onCancel}
+            onBackClick={onBackClick}
             heading={
                 <Text as="p">
                     {network.name} <Translation id="TR_BACKENDS" />
