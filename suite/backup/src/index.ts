@@ -7,5 +7,6 @@ export * from './backupUtils';
 export * from './BackupFailed';
 export * from './BackupRecoverySeed';
 export * from './CreateWalletBackup';
+export * from './CreateWalletBackupModal';
 export * from './MultiShareBackup';
 export type * from './types';

@@ -1,6 +1,10 @@
 import TrezorConnect, { type DeviceUniquePath, PROTO } from '@trezor/connect';
 
-import { type AdditionalBackupResult } from './types';
+export type AdditionalBackupPhase = 'verify-ownership' | 'backup';
+
+export type AdditionalBackupResult =
+    | { success: true }
+    | { success: false; phase: AdditionalBackupPhase };
 
 type CreateAdditionalBackupParams = {
     devicePath: DeviceUniquePath;

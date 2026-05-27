@@ -1,6 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
 
-import { type ThunkDispatch, type UnknownAction } from '@reduxjs/toolkit';
 import styled from 'styled-components';
 
 import { LearnMoreButton } from '@suite/external-links';
@@ -23,7 +22,7 @@ type CreateWalletBackupProps = {
 
 export const CreateWalletBackup = ({ isDeviceLocked }: CreateWalletBackupProps) => {
     const device = useSelector(selectSelectedDevice);
-    const dispatch = useDispatch<ThunkDispatch<any, any, UnknownAction>>();
+    const dispatch = useDispatch();
     const isN4w1BackupEnabled = useSelector(selectIsN4w1BackupEnabled);
 
     const features = device?.features;

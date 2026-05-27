@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { createAdditionalBackupThunk } from '@suite/backup';
+import { LearnMoreButton } from '@suite/external-links';
 import { Translation } from '@suite/intl';
 import {
     AdditionalBackupDisclaimer,
@@ -12,10 +13,10 @@ import { selectSelectedDevice } from '@suite-common/device';
 import { Modal } from '@trezor/components';
 import TrezorConnect from '@trezor/connect';
 import { ConfirmOnDevicePill } from '@trezor/product-components';
+import { exhaustive } from '@trezor/type-utils';
 import { HELP_CENTER_MULTI_SHARE_BACKUP_URL } from '@trezor/urls';
 
-import { LearnMoreButton } from 'src/components/suite/LearnMoreButton';
-import { useDispatch, useSelector } from 'src/hooks/suite';
+import { createN4w1BackupThunk } from './createAdditionalBackupThunk';
 
 type CreateWalletBackupModalProps = {
     onCancel: () => void;
@@ -55,7 +56,7 @@ export const CreateWalletBackupModal = ({ onCancel }: CreateWalletBackupModalPro
         setStep('verify-ownership');
 
         const result = await dispatch(
-            createAdditionalBackupThunk({
+            createN4w1BackupThunk({
                 devicePath: device.path,
                 onVerificationComplete: () => setStep('backup'),
             }),
@@ -160,7 +161,7 @@ export const CreateWalletBackupModal = ({ onCancel }: CreateWalletBackupModalPro
                     ),
                 };
             default:
-                return step satisfies never;
+                return exhaustive(step);
         }
     };
 
