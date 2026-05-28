@@ -22,7 +22,6 @@ const getSize = (size: number = DEFAULT_SIZE, border = 0, divisor = 1) =>
 export interface CoinLogoProps extends ImgHTMLAttributes<HTMLImageElement> {
     symbol: NetworkSymbol | LegacyNetworkSymbol;
     type?: CoinLogoType;
-    className?: string;
     size?: number;
     index?: number;
 }
@@ -71,7 +70,6 @@ const SvgWrapper = styled.div<{ $size?: number }>`
 export const CoinLogo = ({
     symbol,
     type = 'token',
-    className,
     size = DEFAULT_SIZE,
     ...rest
 }: CoinLogoProps) => {
@@ -91,7 +89,7 @@ export const CoinLogo = ({
     }
 
     return (
-        <SvgWrapper className={className} $size={size} {...rest}>
+        <SvgWrapper $size={size} {...rest}>
             <ReactSVG
                 src={symbolSrc ?? COINS[symbol]}
                 beforeInjection={svg => {

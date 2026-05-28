@@ -6,7 +6,6 @@ import { spacings } from '@trezor/theme';
 type SettingsSectionProps = {
     title: ReactNode;
     icon?: IconName;
-    className?: string;
     children?: ReactNode;
     tooltipText?: ReactNode;
     hasVerticalLayout?: boolean;

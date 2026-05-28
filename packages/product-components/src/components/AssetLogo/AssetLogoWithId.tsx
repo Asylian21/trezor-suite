@@ -82,7 +82,7 @@ const Logo = styled.img<{ $size: number; $elevation: Elevation; $isBordered: boo
         `}
 `;
 
-const StyledNetworkIcon = styled(NetworkIcon)`
+const NetworkIconWrapper = styled.div`
     position: absolute;
     bottom: 0;
     right: 0;
@@ -261,10 +261,12 @@ export const AssetLogoWithId = ({
             )}
 
             {showNetworkIcon && (
-                <StyledNetworkIcon
-                    networkSymbol={symbol as NetworkSymbol | LegacyNetworkSymbol}
-                    size={size * 0.375}
-                />
+                <NetworkIconWrapper>
+                    <NetworkIcon
+                        networkSymbol={symbol as NetworkSymbol | LegacyNetworkSymbol}
+                        size={size * 0.375}
+                    />
+                </NetworkIconWrapper>
             )}
         </Container>
     );

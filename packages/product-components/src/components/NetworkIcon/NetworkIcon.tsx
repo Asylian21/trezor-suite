@@ -17,10 +17,9 @@ const StyledReactSVG = styled(ReactSVG)`
 export interface NetworkIconProps {
     networkSymbol: NetworkSymbol | LegacyNetworkSymbol;
     size?: number;
-    className?: string;
 }
 
-export function NetworkIcon({ networkSymbol, size = 32, className }: NetworkIconProps) {
+export function NetworkIcon({ networkSymbol, size = 32 }: NetworkIconProps) {
     const src = NETWORK_ICONS[networkSymbol];
 
     if (!src) {
@@ -37,7 +36,6 @@ export function NetworkIcon({ networkSymbol, size = 32, className }: NetworkIcon
                 svg.setAttribute('height', `${size}px`);
             }}
             loading={() => <span className="loading" />}
-            className={className}
         />
     );
 }
