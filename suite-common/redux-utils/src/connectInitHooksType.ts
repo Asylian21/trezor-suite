@@ -2,7 +2,7 @@ import type { TrezorDevice } from '@suite-common/suite-types';
 import type { DEVICE, Device, UI_REQUEST } from '@trezor/connect';
 
 // Hooks invoked from the connect UI/DEVICE event handlers. Provided by the
-// platform composition root so the static handler bodies (in `handleUiEventActionThunk`
+// platform composition root so the static handler bodies (in `defaultTrezorUIEventHandlerThunk`
 // and the device-event listener in `connectInitThunk`) can reach platform-specific
 // side effects without taking them as a thunk parameter.
 export type ConnectInitHooks = Partial<

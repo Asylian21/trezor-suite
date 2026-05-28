@@ -40,8 +40,8 @@ type UiEventAction = DistributiveOmit<UiEventMessage | PopupEventMessage, 'event
 // connectInitThunk listener and AddPassphraseWalletFlow so the scoped path also
 // dispatches the action, runs the matching addButtonRequest, and fires the platform
 // init hooks (sourced from extra.services so the static body stays self-contained).
-export const handleUiEventActionThunk = createThunk<void, UiEventAction, void>(
-    `${CONNECT_INIT_MODULE}/handleUiEventAction`,
+export const defaultTrezorUIEventHandlerThunk = createThunk<void, UiEventAction, void>(
+    `${CONNECT_INIT_MODULE}/defaultTrezorUIEventHandler`,
     (action, { dispatch, getState, extra }) => {
         const { connectInitHooks } = extra.services;
 
@@ -134,7 +134,7 @@ export const connectInitThunk = createThunk<void, void, void>(
                 return;
             }
 
-            dispatch(handleUiEventActionThunk(action));
+            dispatch(defaultTrezorUIEventHandlerThunk(action));
         });
 
         TrezorConnect.on(TRANSPORT_EVENT, ({ event: _, ...action }) => {

@@ -1,15 +1,20 @@
 import { useEffect } from 'react';
 
-import { handleUiEventActionThunk } from '@suite-common/connect-init';
+import { defaultTrezorUIEventHandlerThunk } from '@suite-common/connect-init';
 import { selectSelectedDevice } from '@suite-common/device';
 import { selectDiscoveryByDevicePath } from '@suite-common/wallet-core';
+import { type DiscoveryStatus } from '@suite-common/wallet-types';
 import TrezorConnect, { UI_EVENT, UI_REQUEST } from '@trezor/connect';
 import { type PopupEventMessage, type UiEventMessage } from '@trezor/connect-common';
 
 import { PassphraseModal } from 'src/components/suite/modals/ReduxModal/DeviceContextModal/PassphraseModal';
 import { useDispatch, useSelector } from 'src/hooks/suite';
 
-const HIDDEN_WALLET_TERMINAL_STATUSES = new Set(['cancelled', 'failed', 'complete']);
+const HIDDEN_WALLET_TERMINAL_STATUSES: Set<DiscoveryStatus['status']> = new Set([
+    'cancelled',
+    'failed',
+    'complete',
+]);
 
 export const AddPassphraseWalletFlow = () => {
     const dispatch = useDispatch();
@@ -38,7 +43,7 @@ export const AddPassphraseWalletFlow = () => {
             // sub-flows (best-practices, wallet-exists / not-exist,
             // confirm-empty-passphrase).
             if (action.type === UI_REQUEST.REQUEST_PASSPHRASE) return;
-            dispatch(handleUiEventActionThunk(action));
+            dispatch(defaultTrezorUIEventHandlerThunk(action));
         };
 
         TrezorConnect.on(UI_EVENT, onUiEvent);
