@@ -51,6 +51,7 @@ export const NetworkBackendsButton = ({ symbol }: NetworkBackendsButtonProps) =>
                 size="small"
                 intent="neutral"
                 priority="secondary"
+                hitSlop={8}
                 onPress={navigateToNetworkBackends}
             />
             {backends.selected && <Box style={applyStyle(configIndicatorStyle)} />}
