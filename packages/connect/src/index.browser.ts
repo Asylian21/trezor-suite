@@ -1,12 +1,19 @@
 import { ERRORS, type UpdateConnectSettings, factory } from '@trezor/connect-common';
+import { parseConnectSettings } from '@trezor/connect-common/src/data/connectSettings';
+// Deep import bypasses the `@trezor/transport` barrel so browser bundlers
+// do not resolve sibling node-only modules (`UdpTransport`/`dgram`,
+// `NodeUsbTransport`/`usb`).
+import { BridgeTransport } from '@trezor/transport/src/transports/bridge';
 import { TRANSPORT } from '@trezor/transport-common';
+import { WebUsbTransport } from '@trezor/transport-web';
 
 import { config } from './data/config';
 import { CoreInModule } from './impl/core-in-module';
+import { computeDisabledWebUsbTransports } from './utils/disableWebUsbTransports';
 
 class CoreInModuleWeb extends CoreInModule {
     protected get defaultTransports() {
-        return ['BridgeTransport' as const, 'WebUsbTransport' as const];
+        return [BridgeTransport, WebUsbTransport];
     }
 
     updateProxy(proxy: UpdateConnectSettings['proxy']) {
@@ -21,7 +28,12 @@ class CoreInModuleWeb extends CoreInModule {
     }
 
     disableWebUSB() {
-        this.handleCoreMessage({ type: TRANSPORT.DISABLE_WEBUSB });
+        const transports = computeDisabledWebUsbTransports(
+            this.settings.transports ?? [],
+            this.defaultTransports,
+        );
+        this.settings = parseConnectSettings({ ...this.settings, transports });
+        this.handleCoreMessage({ type: TRANSPORT.SET_TRANSPORTS, payload: { transports } });
     }
 
     async requestWebUSBDevice() {

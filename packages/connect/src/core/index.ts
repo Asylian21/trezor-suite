@@ -831,17 +831,12 @@ export class Core extends EventEmitter {
                 );
                 break;
 
-            case TRANSPORT.DISABLE_WEBUSB: {
-                const settings = settingsStore.get();
-                const transports = settings.transports?.filter(t => t !== 'WebUsbTransport');
-                if (transports && !transports.includes('BridgeTransport')) {
-                    transports.unshift('BridgeTransport');
-                }
-                settings.transports = transports;
-
-                resetTransports(this.getCoreContext());
+            // DISABLE_WEBUSB is now handled at the CoreInModuleWeb layer:
+            // the env-aware fallback (defaultTransports without WebUsbTransport)
+            // is computed there, and SET_TRANSPORTS carries the result. Kept as
+            // a no-op for back-compat with any external dispatcher.
+            case TRANSPORT.DISABLE_WEBUSB:
                 break;
-            }
             case TRANSPORT.SET_TRANSPORTS:
                 settingsStore.update({ transports: message.payload.transports });
                 resetTransports(this.getCoreContext());
