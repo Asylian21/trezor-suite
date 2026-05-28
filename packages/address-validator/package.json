@@ -29,7 +29,7 @@
     },
     "dependencies": {
         "@scure/base": "^2.0.0",
-        "cbor": "^10.0.12",
+        "cborg": "^5.1.1",
         "crc": "^3.8.0",
         "jssha": "2.3.1"
     },
